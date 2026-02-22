@@ -621,6 +621,9 @@ function renderAdmin() {
           <p>Zone: ${u.zone === "kid" ? "Cool Kids (age " + getUserAge(u.birthYear) + ")" : "Adult (age " + getUserAge(u.birthYear) + ")"}</p>
           <div class="idea-date">Joined: ${u.date} | Kind word: "${escapeHtml(u.kindWord)}"</div>
         </div>
+        <div class="idea-actions">
+          <button class="btn-delete" onclick="deleteUser('${escapeHtml(u.name).replace(/'/g, "\\'")}')">Delete User</button>
+        </div>
       </div>
     `).join("");
   }
@@ -640,6 +643,14 @@ function deleteSuggestion(id) {
 function deleteChatMessage(id) {
   if (!confirm("Delete this chat message?")) return;
   saveMessages(getMessages().filter((m) => m.id !== id));
+  renderAdmin();
+}
+function deleteUser(name) {
+  if (!confirm(`Delete user "${name}" and all their stuff? No take-backs fr`)) return;
+  saveUsers(getUsers().filter((u) => u.name !== name));
+  saveIdeas(getIdeas().filter((i) => i.name !== name));
+  saveSuggestions(getSuggestions().filter((s) => s.name !== name));
+  saveMessages(getMessages().filter((m) => m.name !== name));
   renderAdmin();
 }
 
