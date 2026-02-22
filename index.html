@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>idea.make.org</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SIGN IN / SIGN UP SCREEN -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-box">
+      <h1>idea.make.org</h1>
+      <p class="auth-subtitle">Welcome bestie! Sign in or create an account to start dropping ideas.</p>
+
+      <!-- SIGN IN -->
+      <div id="signin-section">
+        <h2>Sign In</h2>
+        <form id="signin-form">
+          <input type="text" id="signin-name" placeholder="Your name" required maxlength="50">
+          <input type="password" id="signin-password" placeholder="Your password" required maxlength="50">
+          <button type="submit" class="btn-submit">Let's Go!</button>
+        </form>
+        <p id="signin-error" class="error hidden"></p>
+        <p class="auth-switch">Don't have an account? <button id="show-signup" class="link-btn">Sign Up</button></p>
+      </div>
+
+      <!-- SIGN UP -->
+      <div id="signup-section" class="hidden">
+        <h2>Sign Up</h2>
+        <form id="signup-form">
+          <input type="text" id="signup-name" placeholder="Pick a name" required maxlength="50">
+          <input type="password" id="signup-password" placeholder="Create a password" required maxlength="50">
+          <input type="number" id="signup-birth-year" placeholder="Birth year (e.g. 2015)" required min="1924" max="2021">
+          <input type="text" id="signup-kind-word" placeholder="Type 1 kind word (e.g. awesome, grateful)" required maxlength="50">
+          <p class="kind-word-hint">You gotta spread positivity to join no cap. Drop a kind word!</p>
+          <button type="submit" class="btn-submit">Create My Account</button>
+        </form>
+        <p id="signup-error" class="error hidden"></p>
+        <p class="auth-switch">Already have an account? <button id="show-signin" class="link-btn">Sign In</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP (hidden until signed in) -->
+  <div id="main-app" class="hidden">
+
+    <!-- NAV BAR -->
+    <nav>
+      <div class="logo">idea.make.org</div>
+      <div class="nav-links" id="nav-links">
+        <!-- Filled by JS based on age zone -->
+      </div>
+      <div class="user-info">
+        <span id="user-zone-badge"></span>
+        <span id="user-greeting"></span>
+        <button id="signout-btn" class="btn-signout">Sign Out</button>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════ -->
+    <!-- COOL KIDS ZONE (ages 5-18) -->
+    <!-- ═══════════════════════════ -->
+
+    <!-- PAGE: Drop an Idea -->
+    <section id="submit" class="page">
+      <div class="hero">
+        <h1>Got a Bussin Idea? Drop It Here</h1>
+        <p>Type your most fire idea fr fr. An adult might actually make it no cap!</p>
+      </div>
+
+      <div class="rules-box">
+        <h3>The Rules (read em or get skipped)</h3>
+        <ul>
+          <li>Keep it <strong>family friendly</strong> - no mean stuff, no bad words, we ain't about that</li>
+          <li>No sharing personal info like your address, phone number, or school name - that's not the vibe</li>
+          <li>Ideas gotta be <strong>something someone could actually build or make</strong> (arts, crafts, inventions, food, etc.)</li>
+          <li>One idea at a time - don't be spamming bruh</li>
+          <li>Be respectful or your idea gets the delete treatment lowkey</li>
+          <li>Adults decide what gets made - <strong>no cap their word is final</strong></li>
+        </ul>
+      </div>
+
+      <form id="idea-form" class="idea-form">
+        <label for="kid-idea">Drop Your Idea (make it fire)</label>
+        <textarea id="kid-idea" placeholder="e.g. A robot that cleans my room so I can game in peace" required maxlength="500"></textarea>
+        <div class="char-count">Characters left: <span id="char-left">500</span></div>
+        <button type="submit" class="btn-submit">YEET My Idea!</button>
+      </form>
+      <div id="success-msg" class="success-msg hidden">
+        W idea submitted! It's giving genius fr. Check the "No Cap Gallery" later to see if someone built it!
+      </div>
+      <div id="error-msg" class="error-msg hidden"></div>
+    </section>
+
+    <!-- PAGE: Suggestions -->
+    <section id="suggestions" class="page">
+      <div class="hero">
+        <h1>Suggestion Box</h1>
+        <p>Got thoughts on literally anything? Drop a suggestion here. Website ideas, snack opinions, life advice - we take it all fr.</p>
+      </div>
+
+      <form id="suggestion-form" class="idea-form">
+        <label for="suggestion-text">What's on your mind bestie</label>
+        <textarea id="suggestion-text" placeholder="e.g. We should have a pet of the week section, or maybe add dark mode idk" required maxlength="500"></textarea>
+        <div class="char-count">Characters left: <span id="sug-char-left">500</span></div>
+        <button type="submit" class="btn-submit">Drop My Suggestion</button>
+      </form>
+      <div id="sug-success" class="success-msg hidden">Suggestion received! That's lowkey valid, thanks bestie.</div>
+      <div id="sug-error" class="error-msg hidden"></div>
+
+      <div class="suggestion-list-section">
+        <h2>What Everyone's Saying</h2>
+        <div id="suggestion-list" class="idea-list">
+          <p class="empty-state">No suggestions yet. Be the first to drop one!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Happy Word Wall -->
+    <section id="happy-wall" class="page">
+      <div class="hero">
+        <h1>The Happy Word Wall</h1>
+        <p>Every person who signs up drops a kind word. This wall is pure good vibes only. It's giving wholesome.</p>
+      </div>
+      <div id="happy-words" class="happy-words">
+        <p class="empty-state">No kind words yet. Be the first to sign up and spread the love!</p>
+      </div>
+    </section>
+
+    <!-- PAGE: Chat Zone -->
+    <section id="chat" class="page">
+      <div class="hero">
+        <h1 id="chat-title">The Chat Zone</h1>
+        <p id="chat-subtitle">Talk with everyone in your zone. Keep it chill, keep it clean.</p>
+      </div>
+
+      <div class="chat-rules">
+        <h3>Chat Rules fr fr</h3>
+        <ul>
+          <li>Max <strong>200 characters</strong> per message - keep it short bestie</li>
+          <li>Wait <strong>5 seconds</strong> between messages - no spam zone</li>
+          <li>No bad words, no personal info, no being mean</li>
+          <li>Adults can see everything and delete messages</li>
+        </ul>
+      </div>
+
+      <div id="chat-messages" class="chat-messages">
+        <p class="empty-state">No messages yet. Be the first to say something!</p>
+      </div>
+
+      <form id="chat-form" class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type a message..." required maxlength="200" autocomplete="off">
+        <button type="submit" class="btn-submit btn-chat-send">Send</button>
+      </form>
+      <div id="chat-error" class="error-msg hidden"></div>
+    </section>
+
+    <!-- PAGE: No Cap Gallery -->
+    <section id="gallery" class="page">
+      <h1>No Cap These Got Made</h1>
+      <p class="subtitle">Adults actually cooked and built these ideas from kids. It's giving legendary.</p>
+      <div id="gallery-grid" class="gallery-grid">
+        <p class="empty-state">No ideas have been made yet. The adults haven't cooked yet, check back later bestie!</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ -->
+    <!-- ADMIN PANEL (creator only) -->
+    <!-- ═══════════════════════════ -->
+    <section id="admin" class="page">
+      <!-- Creator login -->
+      <div id="admin-login" class="admin-login">
+        <h1>Creator Only Zone</h1>
+        <p>This is for the site creator only. Drop the secret password.</p>
+        <form id="admin-login-form">
+          <input type="password" id="admin-pass" placeholder="Creator password" required>
+          <button type="submit" class="btn-submit">Let Me In</button>
+        </form>
+        <p id="login-error" class="error hidden">That ain't it chief. Wrong password!</p>
+      </div>
+
+      <div id="admin-dashboard" class="hidden">
+        <div class="admin-header">
+          <h1>Adult Zone Dashboard</h1>
+        </div>
+
+        <div class="admin-section">
+          <h2>Fresh Ideas from the Kids</h2>
+          <div id="pending-ideas" class="idea-list">
+            <p class="empty-state">No new ideas yet! The kids haven't dropped anything.</p>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h2>Already Cooked (Completed)</h2>
+          <div id="completed-ideas" class="idea-list">
+            <p class="empty-state">Nothing cooked yet. Time to get building!</p>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h2>Suggestions from the People</h2>
+          <div id="admin-suggestions" class="idea-list">
+            <p class="empty-state">No suggestions yet.</p>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h2>Kids Chat Messages</h2>
+          <div id="admin-kid-chat" class="idea-list">
+            <p class="empty-state">No kid chat messages.</p>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h2>All Users</h2>
+          <div id="admin-users" class="idea-list">
+            <p class="empty-state">No users yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end main-app -->
+
+  <!-- MODAL: Upload photo for a made idea -->
+  <div id="photo-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Show Off What You Made</h2>
+      <p id="modal-idea-text"></p>
+      <input type="file" id="photo-input" accept="image/*">
+      <div id="photo-preview" class="photo-preview hidden">
+        <img id="preview-img" src="" alt="Preview">
+      </div>
+      <div class="modal-buttons">
+        <button id="modal-save" class="btn-submit" disabled>Save It</button>
+        <button id="modal-cancel" class="btn-delete">Nah Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
